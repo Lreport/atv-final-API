@@ -24,7 +24,7 @@ public class OficinaController {
 
     @PostMapping
     public ResponseEntity<Oficina> cadastrar(@RequestBody NovaOficina cadastro) {
-        String titulo = cadastro.titulo() == null ? "" : cadastro.titulo().strip();
+        String titulo = cadastro.titulo() instanceof String texto ? texto.strip() : "";
         if (titulo.isEmpty() || titulo.length() > 255) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe um título de até 255 caracteres.");
         }
@@ -39,6 +39,6 @@ public class OficinaController {
         return ResponseEntity.of(repositorio.findById(id));
     }
 
-    record NovaOficina(String titulo) {
+    record NovaOficina(Object titulo) {
     }
 }

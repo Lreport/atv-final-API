@@ -24,7 +24,7 @@ public class ParticipanteController {
 
     @PostMapping
     public ResponseEntity<Participante> cadastrar(@RequestBody NovoParticipante cadastro) {
-        String nome = cadastro.nome() == null ? "" : cadastro.nome().strip();
+        String nome = cadastro.nome() instanceof String texto ? texto.strip() : "";
         if (nome.isEmpty() || nome.length() > 255) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe um nome de até 255 caracteres.");
         }
@@ -39,6 +39,6 @@ public class ParticipanteController {
         return ResponseEntity.of(repositorio.findById(id));
     }
 
-    record NovoParticipante(String nome) {
+    record NovoParticipante(Object nome) {
     }
 }

@@ -17,14 +17,14 @@ cd participantes
 
 ```sh
 cd participantes
-./mvnw spring-boot:run
+sh ./mvnw spring-boot:run
 ```
 
 A API fica disponível em `http://localhost:8081`. Os cadastros persistem no banco H2 em arquivo, no caminho `./data/participantes` relativo à pasta do serviço.
 
 ## Testar Participantes no Postman
 
-1. Envie `POST http://localhost:8081/participantes`. Em **Body → raw → JSON**, informe `{"nome":"Ana"}`. A resposta deve ser `201 Created`, com `id` numérico, `nome` e o cabeçalho `Location` apontando para o recurso criado.
+1. Envie `POST http://localhost:8081/participantes`. Em **Body → raw → JSON**, informe o campo textual `nome`, como em `{"nome":"Ana"}`. A resposta deve ser `201 Created`, com `id` numérico, `nome` e o cabeçalho `Location` apontando para o recurso criado.
 2. Envie `GET http://localhost:8081/participantes/{id}`, substituindo `{id}` pelo valor retornado. Confira o `200 OK` e os mesmos campos `id` e `nome`.
 3. Repita o `GET` com um ID que ainda não foi cadastrado. A resposta deve ser `404 Not Found`.
 4. Envie o `POST` com `{}`, com `{"nome":"   "}` ou com um nome de mais de 255 caracteres. A resposta deve ser `400 Bad Request`.
@@ -32,7 +32,7 @@ A API fica disponível em `http://localhost:8081`. Os cadastros persistem no ban
 
 ## Executar e testar a integração
 
-Quando os outros serviços forem adicionados, inicie cada um em um terminal aberto na respectiva pasta. Use `./mvnw spring-boot:run` no Linux ou macOS e `.\mvnw.cmd spring-boot:run` no Windows, conforme o wrapper de cada serviço. Os nomes das pastas de Oficinas e Inscrições são os previstos para a integração.
+Inicie os três serviços em terminais separados, cada um na respectiva pasta. Use `sh ./mvnw spring-boot:run` no Linux ou macOS e `.\mvnw.cmd spring-boot:run` no PowerShell. Aguarde os três serviços iniciarem antes do teste.
 
 | Serviço | Pasta | URL |
 | --- | --- | --- |
@@ -44,3 +44,5 @@ Quando os outros serviços forem adicionados, inicie cada um em um terminal aber
 2. Cadastre a Oficina de Git em `POST http://localhost:8082/oficinas` com `{"titulo":"Oficina de Git"}` e anote o ID retornado.
 3. Registre a inscrição em `POST http://localhost:8083/inscricoes` com `{"participanteId":1,"oficinaId":1}`, trocando os valores de exemplo pelos IDs obtidos. Confira o `201 Created` e consulte a inscrição em `GET http://localhost:8083/inscricoes/{id}` com o ID recebido.
 4. Repita a inscrição com um ID de participante inexistente. Confira o `404 Not Found` e a mensagem de erro.
+
+Consulte o [diagrama da arquitetura](docs/arquitetura.md) e o [fluxo de dados](docs/fluxo-de-dados.md) para ver as chamadas entre os serviços.
